@@ -1,0 +1,170 @@
+﻿<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+    <title>JW.ABM | 株式会社</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css">
+    <style>
+        :root { --static-gold: #d4af37; }
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        
+        body { 
+            background-color: #000; 
+            font-family: "Yu Mincho", "Hiragino Mincho ProN", serif; 
+            color: var(--static-gold); 
+            overflow-x: hidden; 
+            -webkit-font-smoothing: antialiased;
+            letter-spacing: 0.15em;
+        }
+
+        /* 音乐控制 */
+        .music-control {
+            position: fixed; top: 25px; left: 20px; z-index: 1000;
+            width: 32px; height: 32px; border: 0.3px solid rgba(212,175,55,0.3); 
+            border-radius: 50%; display: flex; align-items: center; justify-content: center;
+            cursor: pointer;
+        }
+        .music-icon { font-size: 11px; color: var(--static-gold); opacity: 0.3; }
+        .rotating { animation: rotate 6s linear infinite; opacity: 0.8 !important; }
+        @keyframes rotate { from { transform: rotate(0deg); } to { transform: rotate(360deg); } }
+
+        /* 右侧导航 - 竖排日系风 */
+        .floating-nav {
+            position: fixed; top: 30px; right: 20px; z-index: 1000;
+            display: flex; flex-direction: column; gap: 20px; text-align: right;
+        }
+        .nav-link { text-decoration: none !important; transition: 0.3s; }
+        .main-text { font-size: 11px; color: var(--static-gold); display: block; font-weight: 400; }
+        .sub-text { font-size: 7px; color: rgba(212,175,55,0.4); display: block; margin-top: 2px; }
+
+        /* 图片流 */
+        .gallery { width: 100%; display: flex; flex-direction: column; }
+        .gallery img { width: 100%; display: block; }
+
+        /* 黑色联系区域 - 往下滑动可见 */
+        .contact-black-screen {
+            width: 100%;
+            min-height: 100vh;
+            background-color: #000;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            padding: 60px 20px;
+        }
+
+        /* 日式极简框 */
+        .contact-box {
+            width: 85%;
+            max-width: 350px;
+            padding: 40px 20px;
+            border: 0.5px solid rgba(212,175,55,0.3);
+            text-align: center;
+        }
+
+        .title { font-size: 18px; margin-bottom: 35px; letter-spacing: 6px; font-weight: 400; }
+        
+        .qr-wrap { margin-bottom: 30px; }
+        .qr-wrap img { width: 130px; height: 130px; padding: 6px; background: #fff; margin-bottom: 15px; }
+        .qr-hint { font-size: 10px; opacity: 0.5; display: block; }
+
+        .line-action {
+            display: inline-block;
+            padding: 12px 35px;
+            border: 0.5px solid var(--static-gold);
+            color: var(--static-gold);
+            text-decoration: none;
+            font-size: 13px;
+            letter-spacing: 2px;
+            margin-bottom: 40px;
+        }
+
+        .details { display: flex; flex-direction: column; gap: 15px; }
+        .detail-link { 
+            color: var(--static-gold); 
+            text-decoration: none; 
+            font-size: 14px; 
+            opacity: 0.8; 
+            font-family: sans-serif; /* 数字和邮箱使用无衬线体更清晰 */
+        }
+
+        .footer-note {
+            margin-top: 60px;
+            font-size: 8px;
+            opacity: 0.2;
+            letter-spacing: 3px;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- 音乐 -->
+    <div id="music-btn" class="music-control">
+        <audio id="bg-audio" src="bgm.mp3" loop preload="auto"></audio>
+        <span class="music-icon"><i class="fa-solid fa-compact-disc"></i></span>
+    </div>
+
+    <!-- 导航链接 -->
+    <nav class="floating-nav">
+        <a href="https://abm-zh.pages.dev/" class="nav-link">
+            <span class="main-text">JW.ABM丨中国語</span>
+            <span class="sub-text">China Service</span>
+        </a>
+        <a href="https://abm-mj.pages.dev/" class="nav-link">
+            <span class="main-text">JW.ABM丨墨金</span>
+            <span class="sub-text">Global Network</span>
+        </a>
+    </nav>
+
+    <!-- 图片展示区 1-5 -->
+    <div class="gallery">
+        <img src="img1.jpg">
+        <img src="img2.jpg">
+        <img src="img3.jpg">
+        <img src="img4.jpg">
+        <img src="img5.jpg"> <!-- 这一张现在会完整显示，没有遮挡 -->
+    </div>
+
+    <!-- 黑色联系框区域 -->
+    <div class="contact-black-screen">
+        <div class="contact-box">
+            <h2 class="title">お問い合わせ</h2>
+            
+            <div class="qr-wrap">
+                <img src="qr-line.png" alt="LINE QR">
+                <span class="qr-hint">LINE 公式アカウント</span>
+            </div>
+
+            <a href="https://line.me/ti/p/szmkPgsXTu/" class="line-action">LINEで相談する</a>
+
+            <div class="details">
+                <a href="tel:08093084568" class="detail-link">080-9308-4568</a>
+                <a href="mailto:jw.abm777@gmail.com" class="detail-link">jw.abm777@gmail.com</a>
+            </div>
+        </div>
+
+        <p class="footer-note">© JW.ABM 株式会社 All Rights Reserved.</p>
+    </div>
+
+    <script>
+        const btn = document.getElementById('music-btn');
+        const audio = document.getElementById('bg-audio');
+        const icon = document.querySelector('.music-icon');
+        let isPlaying = false;
+        
+        btn.onclick = function() {
+            if (!isPlaying) { 
+                audio.play().then(() => { 
+                    icon.classList.add('rotating'); 
+                    isPlaying = true; 
+                }); 
+            } else { 
+                audio.pause(); 
+                icon.classList.remove('rotating'); 
+                isPlaying = false;
+            }
+        };
+    </script>
+</body>
+</html>
